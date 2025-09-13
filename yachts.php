@@ -5,7 +5,7 @@ $page_title = 'Blank'; // Set the page title
 <?php require 'header.php'; ?>
 <style>
     .about-mci-hero {
-        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('img/slider5.jpg');
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('img/slider6.jpg');
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;

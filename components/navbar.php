@@ -125,27 +125,89 @@
     /* mobile */
     nav.site-nav .menu-toggle{ display:none; font-size:22px; cursor:pointer; color:#fff }
 
-    @media (max-width: 991px){
-      nav.site-nav .menu-toggle{ display:block; }
-      nav.site-nav .nav-container{ padding:12px 16px; gap:10px; }
+@media (max-width: 991px){
+  nav.site-nav{
+    position: relative; /* create context */
+  }
 
-      nav.site-nav .nav-list{ display:none; flex-direction:column; width:100%; gap:0; }
-      nav.site-nav .nav-list.open{ display:flex; }
+  nav.site-nav .menu-toggle{ 
+    display:block; 
+    order:1; 
+  }
 
-      nav.site-nav .nav-list > li{ width:100%; }
-      nav.site-nav .nav-list a.top-link{ padding:12px 10px; }
+  nav.site-nav .brand{ 
+    order:2; 
+    margin:0 auto; 
+    text-align:center; 
+  }
 
-      /* dropdowns stack */
-      nav.site-nav .dropdown,
-      nav.site-nav .submenu{
-        position:static;
-        opacity:1;
-        visibility:visible;
-        display:none;
-        box-shadow:none;
-        background:transparent;
-        padding:0;
-      }
+  nav.site-nav .nav-actions{ 
+    order:3; 
+  }
+
+  nav.site-nav .nav-container{ 
+    padding:12px 16px; 
+    gap:10px; 
+    display:flex; 
+    align-items:center; 
+    width:100%;
+    position: relative; 
+    z-index: 1001;
+  }
+
+  /* main dropdown panel (absolute below navbar) */
+  nav.site-nav .nav-list{ 
+    display:none; 
+    flex-direction:column; 
+    gap:0; 
+    background:#22255bf6;
+    position:absolute; 
+    top:100%;   /* directly under nav bar */
+    left:0; 
+    width:100%; 
+    z-index:1000;
+  }
+  nav.site-nav .nav-list.open{ display:flex; }
+
+  /* override dropdowns to stack like accordions */
+  nav.site-nav .dropdown,
+  nav.site-nav .submenu{
+    position:static;
+    opacity:1;
+    visibility:visible;
+    display:none;
+    background:none;
+    box-shadow:none;
+    padding:0;
+  }
+
+  nav.site-nav .nav-list li.active > .dropdown{ 
+    display:flex; 
+    flex-direction:column; 
+  }
+
+  nav.site-nav .dropdown li.active > .submenu{ 
+    display:flex; 
+    flex-direction:column; 
+  }
+
+  nav.site-nav .dropdown a{ 
+    padding-left:20px; 
+    color:#cbd3e0; 
+    font-size:14px; 
+  }
+
+  nav.site-nav .submenu a{ 
+    padding-left:34px; 
+    color:#cbd3e0; 
+    font-size:14px; 
+  }
+
+  nav.site-nav .caret{ 
+    float:right; 
+  }
+}
+
 
       nav.site-nav .nav-list li.active > .dropdown{ display:flex; flex-direction:column; }
       nav.site-nav .dropdown li.active > .submenu{ display:flex; flex-direction:column; }
@@ -153,7 +215,7 @@
       nav.site-nav .dropdown a{ padding-left:20px; color:#cbd3e0; font-size:14px }
       nav.site-nav .submenu a{ padding-left:34px; color:#cbd3e0; font-size:14px }
       nav.site-nav .caret{ float:right; }
-    }
+   
 
     a:focus{ outline:2px solid rgba(233,115,42,0.18); outline-offset:2px; border-radius:4px; }
   </style>
@@ -183,11 +245,11 @@
 
         <div class="dropdown" role="menu" aria-label="About Us submenu">
           <ul>
-            <li><a href="#" role="menuitem">About MCI</a></li>
-            <li><a href="#" role="menuitem">Why Choose The Cook Islands</a></li>
-            <li><a href="#" role="menuitem">Meet The Team</a></li>
-            <li><a href="#" role="menuitem">Cook Islands Agents</a></li>
-            <li><a href="#" role="menuitem">Ministry of support</a></li>
+            <li><a href="about-mci.php" role="menuitem">About MCI</a></li>
+            <li><a href="why-choose-the-cook-islands.php" role="menuitem">Why Choose The Cook Islands</a></li>
+            <li><a href="meet-the-team.php" role="menuitem">Meet The Team</a></li>
+            <li><a href="deputy-registars.php" role="menuitem">Cook Islands Agents</a></li>
+            <li><a href="ministry-of-transport.php" role="menuitem">Ministry of support</a></li>
           </ul>
         </div>
       </li>
@@ -200,12 +262,12 @@
 
         <div class="dropdown" role="menu" aria-label="Cook Islands submenu">
           <ul>
-            <li><a href="#">Sanctions Monitoring Program</a></li>
-            <li><a href="#">Cook Islands Maritime Legislation</a></li>
-            <li><a href="#">Cook Islands Maritime Jurisdiction</a></li>
-            <li><a href="#">International Maritime Organizaiton</a></li>
-            <li><a href="#">CookIslands Lawyers</a></li>
-            <li><a href="#">Approved Fule Suppliers</a></li>
+            <li><a href="sanctions-monitoring-program.php">Sanctions Monitoring Program</a></li>
+            <li><a href="cook-islands-maritime-legislation.php">Cook Islands Maritime Legislation</a></li>
+            <li><a href="cook-islands-maritime-jurisdiction.php">Cook Islands Maritime Jurisdiction</a></li>
+            <li><a href="international-maritime-organization.php">International Maritime Organizaiton</a></li>
+            <li><a href="cook-islands-lawyers">CookIslands Lawyers</a></li>
+            <li><a href="cook-islands-approved-surveyors.php">Approved Fule Suppliers</a></li>
           </ul>
         </div>
       </li>
@@ -218,33 +280,33 @@
 
         <div class="dropdown" role="menu" aria-label="Registration submenu">
           <ul>
-            <li><a href="#">Online Registration</a></li>
-            <li><a href="#">Vessel Registration Requirements</a></li>
+            <li><a href="online-application.php">Online Registration</a></li>
+            <li><a href="vessel-registration-requirements.php">Vessel Registration Requirements</a></li>
 
             <!-- Yacht Registration (submenu flyout to right) -->
             <li class="has-sub">
-              <a href="#">Yacht Registration <i class="fas fa-caret-right caret" aria-hidden="true"></i></a>
+              <a href="yachts.php">Yacht Registration <i class="fas fa-caret-right caret" aria-hidden="true"></i></a>
               <div class="submenu" role="menu" aria-label="Yacht Registration submenu">
                 <ul>
-                  <li><a href="#">Commercial Yachts</a></li>
-                  <li><a href="#">Private Yachts</a></li>
-                  <li><a href="#">Dual Registration</a></li>
+                  <li><a href="commercial-yachts.php">Commercial Yachts</a></li>
+                  <li><a href="private-yachts.php">Private Yachts</a></li>
+                  <li><a href="dual-registration.php">Dual Registration</a></li>
                 </ul>
               </div>
             </li>
 
-            <li><a href="#">Ownership Structure</a></li>
-            <li><a href="#">Mortgage Registration</a></li>
+            <li><a href="ownership-structure.php">Ownership Structure</a></li>
+            <li><a href="mortgage-registration.php">Mortgage Registration</a></li>
 
             <!-- Civil Liability Certificates (submenu flyout to right) -->
             <li class="has-sub">
               <a href="#">Civil Liability Certificates <i class="fas fa-caret-right caret" aria-hidden="true"></i></a>
               <div class="submenu" role="menu" aria-label="Civil Liability Certificates submenu">
                 <ul>
-                  <li><a href="#">P&amp;I Insurance</a></li>
-                  <li><a href="#">Bunkers</a></li>
-                  <li><a href="#">CLC</a></li>
-                  <li><a href="#">Wrecks</a></li>
+                  <li><a href="insurance-pi-insurers.php">P&amp;I Insurance</a></li>
+                  <li><a href="insurance-bunkers.php">Bunkers</a></li>
+                  <li><a href="insurance-clc.php">CLC</a></li>
+                  <li><a href="insurance-wrecks.php">Wrecks</a></li>
                 </ul>
               </div>
             </li>
@@ -261,13 +323,13 @@
 
         <div class="dropdown" role="menu" aria-label="Survey submenu">
           <ul>
-            <li><a href="#">Classification Societies</a></li>
-            <li><a href="#">Recognised Security Organizations</a></li>
-            <li><a href="#">Cook Islands Approved Surveyors</a></li>
-            <li><a href="#">Port and State Control Compliance Support</a></li>
-            <li><a href="#">Electronic Certification Verification</a></li>
-            <li><a href="#">Ship to Ship Transfers</a></li>
-            <li><a href="#">Safe Manning Guidlines</a></li>
+            <li><a href="classification-socities">Classification Societies</a></li>
+            <li><a href="recognised-security-organisations.php">Recognised Security Organizations</a></li>
+            <li><a href="cook-islands-approved-surveyors.php">Cook Islands Approved Surveyors</a></li>
+            <li><a href="port-state-control=-compliance-program.php">Port and State Control Compliance Support</a></li>
+            <li><a href="electronic-certificate-verification.php">Electronic Certification Verification</a></li>
+            <li><a href="ship-to-ship transfers.php">Ship to Ship Transfers</a></li>
+            <li><a href="safe-manning-guidlines.php">Safe Manning Guidlines</a></li>
           </ul>
         </div>
       </li>
@@ -280,16 +342,16 @@
 
         <div class="dropdown" role="menu" aria-label="Seafarers submenu">
           <ul>
-            <li><a href="#">Seafarers Training &amp; Certifications</a></li>
-            <li><a href="#">Certificate of Endorsement</a></li>
-            <li><a href="#">Approved Training Centers</a></li>
-            <li><a href="#">Fit &amp; Proper Person</a></li>
-            <li><a href="#">Seafarer Discharge Book</a></li>
-            <li><a href="#">STCW Dispensations</a></li>
-            <li><a href="#">Certificate of Medical Fitness</a></li>
-            <li><a href="#">Seafarer Certificate Verification</a></li>
-            <li><a href="#">Appeals</a></li>
-            <li><a href="#">Seafarer FAQ</a></li>
+            <li><a href="seafarer-training-certification.php">Seafarers Training &amp; Certifications</a></li>
+            <li><a href="certificate-of-endorsement.php">Certificate of Endorsement</a></li>
+            <li><a href="approved-training-centres.php">Approved Training Centers</a></li>
+            <li><a href="fit-and-proper-person.php">Fit & Proper Person</a></li>
+            <li><a href="seafarer-discharge-book.php">Seafarer Discharge Book</a></li>
+            <li><a href="stcw-dispensations.php">STCW Dispensations</a></li>
+            <li><a href="certificate-of-medical-fitness.php">Certificate of Medical Fitness</a></li>
+            <li><a href="seafarer-certificate-verification.php">Seafarer Certificate Verification</a></li>
+            <li><a href="appeals.php">Appeals</a></li>
+            <li><a href="sefarers-faq.php">Seafarer FAQ</a></li>
           </ul>
         </div>
       </li>
@@ -319,54 +381,6 @@
   </div>
 </nav>
 
-<script>
-/* Mobile behavior:
- - hamburger toggles nav-list
- - clicking any parent (.has-sub > a) toggles that parent's .active (accordion)
-*/
-(function(){
-  const MOBILE_BREAKPOINT = 991;
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navList = document.querySelector('.nav-list');
 
-  if(menuToggle){
-    menuToggle.addEventListener('click', () => {
-      navList.classList.toggle('open');
-    });
-  }
-
-  // Add click toggles for any item that has children
-  document.querySelectorAll('.has-sub > a').forEach(anchor => {
-    anchor.addEventListener('click', function(e){
-      const parentLi = this.parentElement;
-      if(window.innerWidth <= MOBILE_BREAKPOINT){
-        // prevent default so top-level isn't followed on mobile
-        e.preventDefault();
-        parentLi.classList.toggle('active');
-      }
-      // on desktop do nothing (hover controls dropdown)
-    });
-  });
-
-  // optional: close mobile nav when clicking outside
-  document.addEventListener('click', (e)=>{
-    if(window.innerWidth <= MOBILE_BREAKPOINT){
-      const inside = e.target.closest('.nav-container');
-      if(!inside){
-        navList.classList.remove('open');
-        document.querySelectorAll('.has-sub.active').forEach(li => li.classList.remove('active'));
-      }
-    }
-  });
-
-  // cleanup on resize
-  window.addEventListener('resize', () => {
-    if(window.innerWidth > MOBILE_BREAKPOINT){
-      navList.classList.remove('open');
-      document.querySelectorAll('.has-sub.active').forEach(li => li.classList.remove('active'));
-    }
-  });
-})();
-</script>
 
 
